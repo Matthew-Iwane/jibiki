@@ -1,0 +1,77 @@
+# 辞引 jibiki
+
+A set of self-contained, offline Japanese study pages. Every page is a plain HTML file with its data baked in — no server, no build step, no dependencies. Open a file in a browser and it works.
+
+There are two halves:
+
+- **辞引 jibiki** — a vocabulary index of the Core 2k/6k deck, searchable and cross-linked.
+- **文法引 bunpouhiki** — JLPT grammar references for N3/N2/N1, plus a fill-in-the-blank drill over all three.
+
+## Getting started
+
+Open the files directly (`file://` works fine), or serve the folder if you prefer:
+
+```
+python3 -m http.server 8000
+```
+
+| File | What it is |
+| --- | --- |
+| [index.html](index.html) | jibiki — vocabulary search (5,999 entries) |
+| [bunpou/bunpouhiki-N3.html](bunpou/bunpouhiki-N3.html) | N3 grammar reference — 154 patterns |
+| [bunpou/bunpouhiki-N2.html](bunpou/bunpouhiki-N2.html) | N2 grammar reference — 180 patterns |
+| [bunpou/bunpouhiki-N1.html](bunpou/bunpouhiki-N1.html) | N1 grammar reference — 170 patterns |
+| [bunpou/bunpouhiki-drill.html](bunpou/bunpouhiki-drill.html) | 穴埋め — 831 cloze drill items across N3/N2/N1 |
+
+The pages are independent — nothing links between them, and each one can be moved or hosted on its own. The only thing they load from the network is a Google Fonts stylesheet in `index.html`; block it and the page still works with system fonts.
+
+## jibiki — vocabulary index
+
+`index.html` holds all 5,999 Core 2k/6k entries as JSON in a `<script id="data">` tag, rendered by [jibiki.js](jibiki.js) and styled by [jibiki.css](jibiki.css). Those two files are the only external assets, so `index.html` will not work if you move it away from them.
+
+Each entry carries the word, reading, rōmaji, meaning, part of speech, its Core frequency rank, grammar tags (verb class, transitivity, usually-kana), and one example sentence with furigana and an English translation.
+
+**Search** matches across kanji, kana, rōmaji, English meaning, and the example sentence text. Katakana is folded to hiragana, so typing either script finds the same word. Results are scored — exact match, then prefix, then word-boundary, then substring — and capped at 150 per query. Part-of-speech chips filter the results.
+
+**Related words** are the point of the thing. Every entry shows its links to *other cards in the same deck*, never to words you haven't studied:
+
+| Row | Meaning |
+| --- | --- |
+| 自他 | transitivity partner (開く / 開ける) |
+| 対義 | antonym |
+| 同音 | same reading, different word |
+| 漢字 | other entries sharing a kanji |
+
+Clicking any related word jumps to it, so you can walk the deck by association rather than by list order.
+
+**Keyboard:** `/` or `⌘K` focuses search, `↑`/`↓` move through results, `esc` clears.
+
+Grammar tags and the related-word links were derived from JMdict; the example sentences and frequency ordering come from the Core deck.
+
+## 文法引 bunpouhiki — grammar references
+
+Three single-file pages, one per level, identical in structure and distinguished by an accent color. Each has two tabs:
+
+- **文法** — the grammar patterns. Every entry gives the pattern, its meaning, the connection rules (what attaches to what), a usage note explaining what the pattern is actually *doing*, two example sentences with translations, and — the useful part — a **contrast note** naming the pattern it gets confused with and how they differ (わけだ vs はずだ, において vs によって, and so on). Entries are grouped by function: 条件, 逆接, 推量, 評価, 限定, and so on.
+- **読解** — reading-section strategy for that level: section times, scoring thresholds (including the sectional minimums that fail you outright), question formats, discourse markers that give away the answer, and hedges that decide true/false options.
+
+Some patterns are tagged **level-contested** — commonly listed at one level but appearing on another in practice. A filter chip shows just those. You can also star entries and hide the English to self-test. Stars persist in `localStorage` under `bunpouhiki-*` keys.
+
+## 穴埋め — the drill
+
+`bunpouhiki-drill.html` turns the grammar entries into 831 fill-in-the-blank questions (N3 223 / N2 313 / N1 295), drawn from the same example sentences. Pick levels, pick a session length (10 / 20 / 40 / all), and choose a mode:
+
+- **pick** — four candidates, drawn from the same functional category, and where an entry names a specific confusion pair, that rival is deliberately among your options. This targets the discrimination the exam actually tests, not recognition.
+- **cold** — no candidates. Write what you'd use, then self-grade against the intended answer (correct / close / no). Ambiguity is expected here; several answers are often defensible.
+
+Missed patterns are remembered across sessions in `localStorage` (`anaume-missed`), and you can start a session that drills only those.
+
+## Editing the content
+
+There is no generator in this repo — the data is written into the HTML files directly, so editing content means editing the embedded literals:
+
+- `index.html` — the `<script id="data" type="application/json">` block: `{cards: [...], kidx: {...}}`, where `kidx` maps each kanji to the entry IDs containing it, and `pr`/`an`/`ho` on each card are arrays of entry IDs.
+- `bunpouhiki-N*.html` — `const DATA = {grammar: [...], reading: "<html>"}`. Keys per pattern: `p` pattern, `k` sort key, `c` category, `m` meaning, `f` formation, `n` note, `x` examples, `w` contrast note, `d` contested level.
+- `bunpouhiki-drill.html` — `const ITEMS = [...]`, each with `pre`/`post` around the blank, `ans`, and `rivals` (the distractors that make **pick** mode hard).
+
+The JSON is on a single line in each file, so a formatter that reflows it will make the diffs unreadable — edit programmatically rather than by hand where you can.
