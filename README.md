@@ -1,6 +1,6 @@
-# 辞引 jibiki
+# 辞引 jibiki 
 
-A set of self-contained, offline Japanese study pages. Every page is a plain HTML file with its data baked in — no server, no build step, no dependencies. Open a file in a browser and it works.
+Data transferred from .apkg file. A set of self-contained, offline Japanese study pages. Every page is a plain HTML file with its data baked in — no server, no build step, no dependencies. Open a file in a browser and it works.
 
 There are two halves:
 
