@@ -1,6 +1,6 @@
 # 辞引 jibiki 
 
-Data transferred from .apkg file. A set of self-contained, offline Japanese study pages. Every page is a plain HTML file with its data baked in — no server, no build step, no dependencies. Open a file in a browser and it works.
+Data transferred from .apkg file. A set of self-contained, offline Japanese study pages. Every page is a plain HTML file with its data baked in — no server, no framework, nothing to install. Open a file in a browser and it works. The scripts under [tools/](tools/) are for maintaining the repo, never for viewing it.
 
 There are two halves:
 
@@ -27,7 +27,7 @@ The pages are independent — nothing links between them, and each one can be mo
 
 ## jibiki — vocabulary index
 
-`index.html` holds all 5,999 Core 2k/6k entries as JSON in a `<script id="data">` tag, rendered by [jibiki.js](jibiki.js) and styled by [jibiki.css](jibiki.css). Those two files are the only external assets, so `index.html` will not work if you move it away from them.
+All 5,999 Core 2k/6k entries live in [jibiki-data.js](jibiki-data.js) as `window.JIBIKI`, rendered by [jibiki.js](jibiki.js) and styled by [jibiki.css](jibiki.css). Those three files are the only external assets, so `index.html` will not work if you move it away from them. The data is a script rather than a `.json` fetched at runtime because `fetch` is blocked over `file://` — this way the page still opens with a double-click.
 
 Each entry carries the word, reading, rōmaji, meaning, part of speech, its Core frequency rank, grammar tags (verb class, transitivity, usually-kana), and one example sentence with furigana and an English translation.
 
@@ -68,10 +68,27 @@ Missed patterns are remembered across sessions in `localStorage` (`anaume-missed
 
 ## Editing the content
 
-There is no generator in this repo — the data is written into the HTML files directly, so editing content means editing the embedded literals:
+Content is written into the files directly, so editing it means editing the embedded literals. Run `node tools/check.mjs` afterwards — nothing else will catch a bad edit:
 
-- `index.html` — the `<script id="data" type="application/json">` block: `{cards: [...], kidx: {...}}`, where `kidx` maps each kanji to the entry IDs containing it, and `pr`/`an`/`ho` on each card are arrays of entry IDs.
+- `jibiki-data.js` — `window.JIBIKI = {cards: [...], kidx: {...}}`, where `kidx` maps each kanji to the entry IDs containing it, and `pr`/`an`/`ho` on each card are arrays of entry IDs. Each card's `id` must equal its position in `cards`.
 - `bunpouhiki-N*.html` — `const DATA = {grammar: [...], reading: "<html>"}`. Keys per pattern: `p` pattern, `k` sort key, `c` category, `m` meaning, `f` formation, `n` note, `x` examples, `w` contrast note, `d` contested level.
 - `bunpouhiki-drill.html` — `const ITEMS = [...]`, each with `pre`/`post` around the blank, `ans`, and `rivals` (the distractors that make **pick** mode hard).
 
 The JSON is on a single line in each file, so a formatter that reflows it will make the diffs unreadable — edit programmatically rather than by hand where you can.
+
+## Maintaining
+
+Two scripts, no dependencies and no install — plain `node`, run from the repo root.
+
+```
+node tools/check.mjs           # validate the data
+node tools/build-bunpou.mjs    # regenerate the three level pages
+```
+
+**[tools/check.mjs](tools/check.mjs)** is the safety net for hand-edits. It fails on dangling `pr`/`an`/`ho` links, `id` values that drift from their array position, a `kidx` entry pointing at a word that doesn't contain that kanji, missing required fields, duplicate grammar patterns, a drill item whose pattern or rival has no reference entry, and a drill item filed under a different level than its reference page. It also prints warnings for content gaps — patterns with no 注意 note, reference patterns with no drill item, categories too small to fill four distinct options in **pick** mode. Warnings do not fail the run.
+
+**[tools/build-bunpou.mjs](tools/build-bunpou.mjs)** exists because the three level pages are byte-identical apart from a title, three accent colours, and their data — so a fix to the shared CSS/JS otherwise has to be made three times, and silently rots the moment you forget one. The shared chrome lives in [tools/bunpou-template.html](tools/bunpou-template.html) and the per-level colours in [tools/levels.json](tools/levels.json); the build stamps out all three pages. **Grammar content is not in the template** — each page's `const DATA` line is read back out of the page itself and re-inserted, so content edits still happen in the generated file and survive a rebuild.
+
+Edit shared markup, CSS, or JS in the template, never in a generated page. `node tools/build-bunpou.mjs --check` exits non-zero if a page has drifted, which is the thing to run before committing.
+
+The drill page is not generated — it shares no code with the level pages.

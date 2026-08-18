@@ -1,0 +1,5 @@
+{
+  "N3": { "accent": "#9C3B34", "accentSoft": "rgba(156,59,52,.14)", "grid": "#E2CFCC" },
+  "N2": { "accent": "#2C5A82", "accentSoft": "rgba(44,90,130,.14)", "grid": "#C8D6E1" },
+  "N1": { "accent": "#52407F", "accentSoft": "rgba(82,64,127,.14)", "grid": "#D5CDE4" }
+}

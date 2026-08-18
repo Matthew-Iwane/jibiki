@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+._*
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# node — only used by tools/, which have no dependencies
+node_modules/
+npm-debug.log*

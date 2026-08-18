@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const RAW = JSON.parse(document.getElementById("data").textContent);
+  const RAW = window.JIBIKI;
   const DATA = RAW.cards, KIDX = RAW.kidx, N = DATA.length;
   const fmt = n => n.toLocaleString("en-US");
   document.getElementById("seal").textContent = fmt(N);
