@@ -1,9 +1,9 @@
 /*
- * Offline cache. Everything is saved on first visit; afterwards pages load from
- * the cache at once and refresh in the background, so a pushed change shows up
- * the second time the app is opened.
+ * Offline cache. Everything is saved on first visit. Online, the app's own files
+ * come from the network, so the page and its scripts always match; the saved
+ * copies are used when the network is unavailable.
  */
-const CACHE = "jibiki-v1";
+const CACHE = "jibiki-v2";
 const SHELL = [
   "./", "index.html", "jibiki.css", "jibiki.js", "jibiki-data.js",
   "app.css", "app.js", "manifest.webmanifest",
@@ -31,13 +31,26 @@ self.addEventListener("fetch", e => {
 
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const hit = await cache.match(req, { ignoreSearch: own });
-    const fresh = fetch(own ? new Request(req.url, { cache: "no-cache" }) : req).then(async res => {
+
+    if (!own) { // fonts never change: saved copy first
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
       if (res.ok || res.type === "opaque") await cache.put(req, res.clone());
       return res;
-    });
-    if (!hit) return fresh;
-    e.waitUntil(fresh.catch(() => { }));
-    return hit;
+    }
+
+    try {
+      const res = await fetch(new Request(req.url, { cache: "no-cache" }));
+      if (res.ok) {
+        await cache.put(req, res.clone());
+        return res;
+      }
+      return (await cache.match(req, { ignoreSearch: true })) || res;
+    } catch (err) {
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      throw err;
+    }
   })());
 });

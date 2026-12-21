@@ -32,7 +32,7 @@ The site is an installable web app (PWA) at <https://matthew-iwane.github.io/jib
 - **iPhone:** open the address in Safari → Share → Add to Home Screen.
 - **Android:** open it in Chrome → ⋮ → Add to Home screen / Install app.
 
-[sw.js](sw.js) caches everything for offline use, so a pushed change appears the second time the app is opened. Add any new file the app needs to its `SHELL` list. [app.js](app.js) and [app.css](app.css) hold the tab bar, level switch and phone layout.
+[sw.js](sw.js) caches everything for offline use; when online, the app loads the latest files. Add any new file the app needs to its `SHELL` list. [app.js](app.js) and [app.css](app.css) hold the tab bar, level switch and phone layout.
 
 ## jibiki — vocabulary index
 
