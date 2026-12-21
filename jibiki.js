@@ -21,14 +21,14 @@
     }).join("") + '</div>';
   }
   const TAGS = window.TAGS, USE = {
-    onomatopoeia: { t: "onomatopoeia" },
+    onomatopoeia: {}, // searchable, but obvious enough not to label
     casual: { t: "casual · friends, classmates, kids" },
     polite: { t: "polite · teacher, senpai, manager" },
     formal: { t: "formal · meetings, news, writing" }
   };
   for (const k in USE) USE[k].words = new Set(TAGS[k].trim().split(/\s+/));
   function useHTML(c) {
-    const tags = Object.keys(USE).filter(k => USE[k].words.has(c.w))
+    const tags = Object.keys(USE).filter(k => k !== "onomatopoeia" && USE[k].words.has(c.w))
       .map(k => '<span class="gtag g-' + k + '">' + USE[k].t + '</span>').join("");
     const note = TAGS.notes[c.w];
     return (tags ? '<div class="gram">' + tags + '</div>' : "") + (note ? '<div class="note">' + esc(note) + '</div>' : "");
@@ -149,7 +149,7 @@
     return '<article class="entry" data-cid="' + c.id + '">'
       + '<div class="entry-top"><span class="reading">' + hl(c.r, q) + '</span>'
       + '<span class="romaji">' + hl(c.ro, q) + '</span>'
-      + (c.ci && c.ci < 900000 ? '<span class="rank">core&nbsp;#' + c.ci + '</span>' : '')
+      + (+window.JLPT[c.id] ? '<span class="rank">N' + window.JLPT[c.id] + '</span>' : '')
       + '<span class="pos">' + esc(c.p) + '</span></div>'
       + '<div class="word">' + hl(c.w, q) + '</div>'
       + '<div class="meaning">' + hl(c.m, q) + '</div>'
@@ -196,13 +196,13 @@
     shownPattern = i;
     const g = list[i];
     const field = (label, body) => body ? '<div class="g-field"><span class="g-label">' + label + '</span>' + body + '</div>' : "";
-    $res.innerHTML = '<article class="grammar"><div class="g-kind">N2 文法</div>'
+    $res.innerHTML = '<article class="grammar"><div class="g-kind">random N2 grammar pattern</div>'
       + '<h2 class="g-pattern">' + esc(g.p) + '</h2><div class="g-meaning">' + esc(g.m) + '</div>'
-      + field("接続", '<div class="g-form">' + esc(g.f) + '</div>')
+      + field("接続", '<div class="g-conn">' + esc(g.f) + '</div>')
       + field("例文", (g.x || []).map(x => '<div class="ex"><div class="ex-jp">' + window.ruby(x[0]) + '</div><div class="ex-en">' + esc(x[1]) + '</div></div>').join(""))
       + field("ニュアンス", g.n ? '<div>' + esc(g.n) + '</div>' : "")
       + field("注意", g.w ? '<div>' + esc(g.w) + '</div>' : "")
-      + '<div class="actions"><button class="chip more next">get another random kanji</button></div></article>';
+      + '<div class="actions"><button class="chip more next">another random grammar pattern</button></div></article>';
   }
   function renderNoResult(raw) {
     $meta.hidden = true; sel = -1;
@@ -232,6 +232,14 @@
   }
   try { setFuri(!!localStorage.getItem("jibiki-furigana")); } catch (e) { }
   $furi.addEventListener("click", () => setFuri(!document.body.classList.contains("furi")));
+  const $red = document.getElementById("red");
+  function setRed(on) {
+    document.body.classList.toggle("no-red", !on);
+    $red.setAttribute("aria-pressed", on);
+    try { localStorage.setItem("jibiki-no-red", on ? "" : "1"); } catch (e) { }
+  }
+  try { setRed(!localStorage.getItem("jibiki-no-red")); } catch (e) { }
+  $red.addEventListener("click", () => setRed(document.body.classList.contains("no-red")));
   let t = null;
   $q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 70); });
   $clear.addEventListener("click", () => { $q.value = ""; $q.focus(); render(); });

@@ -38,7 +38,7 @@ The site is an installable web app (PWA) at <https://matthew-iwane.github.io/jib
 
 All 5,999 Core 2k/6k entries live in [jibiki-data.js](jibiki-data.js) as `window.JIBIKI`, rendered by [jibiki.js](jibiki.js) and styled by [jibiki.css](jibiki.css). Those three files are the only external assets, so `index.html` will not work if you move it away from them. The data is a script rather than a `.json` fetched at runtime because `fetch` is blocked over `file://` — this way the page still opens with a double-click.
 
-Each entry carries the word, reading, rōmaji, meaning, part of speech, its Core frequency rank, grammar tags (verb class, transitivity, usually-kana), and one example sentence with furigana and an English translation.
+Each entry carries the word, reading, rōmaji, meaning, part of speech, its estimated JLPT level, grammar tags (verb class, transitivity, usually-kana), and one example sentence with furigana and an English translation.
 
 **Search** matches across kanji, kana, rōmaji, English meaning, and the example sentence text. Katakana is folded to hiragana, so typing either script finds the same word. Results are scored — exact match, then prefix, then word-boundary, then substring — and capped at 150 per query. Each entry is labelled with its part of speech.
 
@@ -62,6 +62,7 @@ Grammar tags and the related-word links were derived from JMdict; the example se
 
 - **Related search** — [related.js](related.js) holds hand-written idea groups (English terms and Japanese words). Add a line or a term when a search misses something.
 - **Tags** — [tags.js](tags.js) lists onomatopoeia, casual, polite and formal words, plus short usage warnings. Searching a tag name lists its words. These are AI judgement, not dictionary labels.
+- **JLPT level** — `jlpt.js` is built by [tools/build-jlpt.mjs](tools/build-jlpt.mjs) from [Jonathan Waller’s lists](http://www.tanos.co.uk/jlpt/) (CC BY), which explains how to rebuild it. There is no official list, so the levels are estimates; words on no list show none.
 - **More examples** — `examples.js` is built from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR) by [tools/build-examples.mjs](tools/build-examples.mjs), which explains how to rebuild it.
 - **Red English word** — [english.js](english.js) finds the meaning in a translation; [english-words.js](english-words.js) lists by hand the cases where the wording differs.
 
@@ -72,7 +73,7 @@ Three single-file pages, one per level, identical in structure and distinguished
 - **文法** — the grammar patterns. Every entry gives the pattern, its meaning, the connection rules (what attaches to what), a usage note explaining what the pattern is actually *doing*, two example sentences with translations, and — the useful part — a **contrast note** naming the pattern it gets confused with and how they differ (わけだ vs はずだ, において vs によって, and so on). Entries are grouped by function: 条件, 逆接, 推量, 評価, 限定, and so on.
 
 
-[furigana.js](furigana.js) holds the readings for the grammar example sentences, keyed by the sentence, so an edited sentence needs its entry updated or it shows without furigana. One furigana switch covers both tabs.
+[furigana.js](furigana.js) holds the readings for the grammar example sentences, keyed by the sentence, so an edited sentence needs its entry updated or it shows without furigana. One furigana switch covers both tabs. The **red words** button on the jibiki tab turns the highlighting of the headword in example sentences on and off.
 
 Some patterns carry a small **level-contested** tag — commonly listed at one level but appearing on another in practice. The jibiki home screen shows a random N2 pattern from `bunpou-n2.js`, which the build script copies out of the N2 page.
 

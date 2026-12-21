@@ -61,9 +61,13 @@ header {
   letter-spacing: .02em
 }
 
+#red,
 #furi {
-  margin-left: auto;
   align-self: center
+}
+
+#red {
+  margin-left: auto
 }
 
 .search-box {
@@ -311,8 +315,9 @@ header {
   padding-top: 0
 }
 
+/* JLPT papers set their sentences in mincho, so practise reading in it */
 .ex-jp {
-  font-family: var(--gothic);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Shippori Mincho", serif;
   font-size: 19px;
   line-height: 2.1;
   color: var(--sumi)
@@ -378,6 +383,12 @@ body:not(.furi) .ex-jp {
 .ex-en b {
   font-weight: 700;
   color: var(--shu)
+}
+
+body.no-red .ex-jp b,
+body.no-red .ex-en b {
+  font-weight: inherit;
+  color: inherit
 }
 
 .ex-en mark {
@@ -489,7 +500,7 @@ mark {
   margin-top: 8px
 }
 
-.g-form {
+.g-conn {
   background: var(--paper-2);
   border-radius: 4px;
   padding: 9px 12px;
