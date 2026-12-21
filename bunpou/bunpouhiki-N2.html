@@ -12,6 +12,7 @@
   --ink2:#5F655F;
   --ink3:#8B918A;
   --rule:#DEE2D9;
+  --fill:#EEEDE6;
   --accent:#2C5A82;
   --accent-soft:rgba(44,90,130,.14);
   --grid:#C8D6E1;
@@ -39,26 +40,7 @@ header.mast{
   border-bottom:1px solid var(--rule);
   display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;
 }
-.markgrid{display:flex;gap:3px}
-.markgrid .sq{
-  width:44px;height:44px;
-  border:1px solid var(--grid);
-  background:
-    linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat,
-    linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat,
-    var(--card);
-  background-blend-mode:normal;
-  display:grid;place-items:center;
-  font-family:var(--mincho);
-  font-size:26px;line-height:1;color:var(--accent);
-  position:relative;
-}
-.markgrid .sq::before,.markgrid .sq::after{
-  content:"";position:absolute;background:var(--grid);opacity:.5;
-}
-.markgrid .sq::before{left:50%;top:6px;bottom:6px;width:1px;transform:translateX(-50%)}
-.markgrid .sq::after{top:50%;left:6px;right:6px;height:1px;transform:translateY(-50%)}
-.markgrid .sq span{position:relative;z-index:1;background:var(--card);padding:0 1px}
+.mark{font-family:var(--mincho);font-size:28px;line-height:1;color:var(--accent)}
 .mast h1{
   font-family:var(--mincho);
   font-size:15px;font-weight:400;letter-spacing:.22em;
@@ -84,23 +66,34 @@ nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4p
 .searchrow{display:flex;gap:10px;align-items:center}
 .searchbox{flex:1;position:relative}
 .searchbox input{
-  width:100%;padding:13px 15px 13px 40px;
-  font-family:var(--sans);font-size:16px;
-  border:1px solid var(--rule);border-radius:2px;background:var(--card);color:var(--ink);
+  width:100%;
+  padding:13px 15px 13px 40px;
+  font-family:var(--sans);
+  font-size:16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--fill);
+  color:var(--ink)
 }
-.searchbox input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.searchbox input:focus{outline:none;background:var(--rule)}
 .searchbox .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:14px;pointer-events:none}
-.searchbox .kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:var(--ink3);border:1px solid var(--rule);border-radius:3px;padding:1px 5px}
+.searchbox .kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:var(--ink3);border:0;border-radius:3px;padding:1px 5px}
 .count{font-family:var(--mono);font-size:12px;color:var(--ink3);white-space:nowrap}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{
-  appearance:none;cursor:pointer;
-  border:1px solid var(--rule);background:var(--card);color:var(--ink2);
-  border-radius:2px;padding:5px 10px;font-size:12px;font-family:var(--sans);
-  letter-spacing:.02em;
+  appearance:none;
+  cursor:pointer;
+  border: 0;
+  background: var(--fill);
+  color:var(--ink2);
+  border-radius: 4px;
+  padding: 6px 11px;
+  font-size:12px;
+  font-family:var(--sans);
+  letter-spacing:.02em
 }
-.chip:hover{border-color:var(--accent)}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:hover{background:var(--rule)}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff}
 .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chip.jp{font-family:var(--mincho);font-size:13px}
 
@@ -115,35 +108,24 @@ li.entry{border-bottom:1px solid var(--rule)}
 .pt{font-family:var(--mincho);font-size:23px;line-height:1.3;letter-spacing:.02em}
 .gloss{font-size:13.5px;color:var(--ink2);margin-top:3px}
 .meta{display:flex;gap:8px;align-items:center}
-.dis{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--star);border:1px solid var(--star);border-radius:2px;padding:1px 4px;white-space:nowrap;opacity:.85}
+.dis{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--star);border:0;border-radius:2px;padding:0;white-space:nowrap;opacity:.85}
 .cat{font-family:var(--mincho);font-size:11px;color:var(--ink3);letter-spacing:.1em;white-space:nowrap}
 .star{appearance:none;background:none;border:none;cursor:pointer;font-size:15px;line-height:1;color:var(--rule);padding:2px 4px}
 .star[aria-pressed="true"]{color:var(--star)}
 .star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ---------- detail ---------- */
-.detail{padding:2px 0 26px;display:none}
+.detail{padding:6px 0 22px;display:none}
 li.entry.open .detail{display:block}
-li.entry.open{background:var(--card);border-left:2px solid var(--accent);padding-left:16px;padding-right:12px;margin:0 -14px}
-.squares{display:flex;flex-wrap:wrap;gap:2px;margin:6px 0 20px}
-.squares .c{
-  width:34px;height:34px;border:1px solid var(--grid);
-  display:grid;place-items:center;
-  font-family:var(--mincho);font-size:21px;color:var(--accent);
-  position:relative;background:var(--paper);
-}
-.squares .c::before{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:1px;background:var(--grid);opacity:.45;transform:translateX(-50%)}
-.squares .c::after{content:"";position:absolute;top:50%;left:5px;right:5px;height:1px;background:var(--grid);opacity:.45;transform:translateY(-50%)}
-.squares .c i{position:relative;z-index:1;font-style:normal;background:var(--paper);padding:0 1px}
+li.entry.open{background:var(--fill);padding-left:16px;padding-right:12px;margin:0 -14px;padding:0 14px}
 .field{margin:0 0 16px}
 .lbl{
   font-family:var(--mincho);font-size:11px;letter-spacing:.18em;color:var(--accent);
   display:block;margin-bottom:5px;
 }
-.form{font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:9px 12px;white-space:pre-wrap}
-li.entry.open .form{background:#FAFAF7}
+.form{font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--ink);background:var(--card);border:0;border-radius:4px;padding:9px 12px;white-space:pre-wrap}
 .note{font-size:14px;color:var(--ink);max-width:62ch}
-.warn{font-size:13.5px;color:var(--ink);max-width:62ch;border-left:2px solid var(--star);padding-left:11px}
+.warn{font-size:13.5px;color:var(--ink2);max-width:62ch}
 .ex{margin:0 0 11px}
 .ex .jp{font-family:var(--mincho);font-size:17px;line-height:1.75}
 .ex .en{font-size:13px;color:var(--ink2);margin-top:1px}
@@ -165,9 +147,9 @@ body.hide-en .gloss:hover,body.hide-en .ex .en:hover{visibility:visible}
 @media (max-width:600px){
   .wrap{padding:0 14px 90px}
   .pt{font-size:20px}
-  .markgrid .sq{width:38px;height:38px;font-size:22px}
+  .mark{font-size:24px}
   .searchbox .kbd{display:none}
-  li.entry.open{margin:0 -10px;padding-left:12px}
+  li.entry.open{margin:0 -10px;padding:0 10px}
 }
 @media (prefers-reduced-motion:no-preference){
   li.entry .detail{animation:fade .16s ease}
@@ -186,7 +168,7 @@ body.hide-en .gloss:hover,body.hide-en .ex .en:hover{visibility:visible}
 <body>
 <div class="wrap">
   <header class="mast">
-    <div class="markgrid" id="mark"></div>
+    <div class="mark">N2</div>
     <div class="titleblock">
       <h1>文法引</h1>
       <p class="sub">JLPT N2 grammar &amp; reading · offline reference</p>
@@ -260,9 +242,6 @@ const G=DATA.grammar.map((g,i)=>{
 });
 const CATS=[...new Set(G.map(g=>g.c))];
 
-/* ---- masthead squares ---- */
-document.getElementById('mark').innerHTML=LEVEL.split('').map(c=>`<div class="sq"><span>${c}</span></div>`).join('');
-
 /* ---- chips ---- */
 let activeCat=null,onlyStars=false,onlyDisputed=false;
 const chipbar=document.getElementById('chips');
@@ -288,7 +267,6 @@ chipbar.addEventListener('click',e=>{
 const listEl=document.getElementById('list'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function card(g){
-  const sq=[...g.p].filter(c=>c!=='〜').map(c=>`<div class="c"><i>${esc(c)}</i></div>`).join('');
   const ex=(g.x||[]).map(x=>`<div class="ex"><div class="jp">${esc(x[0])}</div><div class="en">${esc(x[1])}</div></div>`).join('');
   return `<li class="entry" data-i="${g.i}">
     <div class="row">
@@ -303,7 +281,6 @@ function card(g){
       </div>
     </div>
     <div class="detail">
-      <div class="squares">${sq}</div>
       <div class="field"><span class="lbl">接続</span><div class="form">${esc(g.f)}</div></div>
       ${g.n?`<div class="field"><span class="lbl">ニュアンス</span><div class="note">${esc(g.n)}</div></div>`:''}
       ${ex?`<div class="field"><span class="lbl">例文</span>${ex}</div>`:''}

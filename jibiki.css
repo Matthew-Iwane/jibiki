@@ -44,8 +44,7 @@ header {
   top: 0;
   z-index: 20;
   background: var(--paper);
-  border-bottom: 1px solid var(--stone);
-  box-shadow: 0 1px 0 var(--paper), 0 6px 18px -16px rgba(30, 27, 22, .5)
+  border-bottom: 1px solid var(--stone)
 }
 
 .head-row {
@@ -78,9 +77,7 @@ header {
   font-size: 12px;
   font-weight: 500;
   color: var(--shu);
-  border: 1.5px solid var(--shu);
-  border-radius: 3px;
-  padding: 3px 8px;
+  padding: 0;
   letter-spacing: .04em;
   white-space: nowrap
 }
@@ -107,12 +104,12 @@ header {
   font-size: 18px;
   color: var(--sumi);
   background: var(--paper-2);
-  border: 1.5px solid var(--stone-2);
-  border-radius: 10px;
+  border: 0;
+  border-radius: 4px;
   padding: 14px 46px 14px 44px;
   outline: none;
   caret-color: var(--shu);
-  transition: border-color .15s, background .15s
+  transition: background .15s
 }
 
 #q::placeholder {
@@ -121,8 +118,7 @@ header {
 }
 
 #q:focus {
-  border-color: var(--ai);
-  background: #fff
+  background: var(--stone)
 }
 
 .clear-btn {
@@ -160,23 +156,21 @@ header {
   font-size: 11.5px;
   letter-spacing: .03em;
   color: var(--mute);
-  background: none;
-  border: 1px solid var(--stone-2);
-  border-radius: 20px;
-  padding: 5px 11px;
+  background: var(--paper-2);
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 12px;
   cursor: pointer;
   transition: all .14s;
   text-transform: lowercase
 }
 
 .chip:hover {
-  border-color: var(--ai);
   color: var(--ai)
 }
 
 .chip[aria-pressed="true"] {
   background: var(--sumi);
-  border-color: var(--sumi);
   color: var(--paper)
 }
 
@@ -191,8 +185,7 @@ header {
 }
 
 .kbd-hint kbd {
-  border: 1px solid var(--stone-2);
-  border-bottom-width: 2px;
+  border: 0;
   border-radius: 4px;
   padding: 1px 6px;
   background: var(--paper-2);
@@ -218,18 +211,17 @@ header {
 }
 
 .entry {
-  border: 1px solid var(--stone);
-  border-radius: 12px;
-  background: #fff;
-  padding: 16px 18px;
-  margin: 12px 0;
+  border: 0;
+  background: none;
+  padding: 18px 0;
+  margin: 0;
   scroll-margin-top: 210px;
-  transition: border-color .14s, box-shadow .14s
+  transition: background .14s;
+  border-bottom: 1px solid var(--stone)
 }
 
 .entry.sel {
-  border-color: var(--shu);
-  box-shadow: 0 0 0 3px var(--shu-soft)
+  background: var(--paper-2)
 }
 
 .entry-top {
@@ -267,9 +259,8 @@ header {
   font-family: var(--mono);
   font-size: 10.5px;
   color: var(--mute);
-  border: 1px solid var(--stone-2);
-  border-radius: 4px;
-  padding: 2px 7px;
+  border: 0;
+  padding: 0;
   letter-spacing: .04em;
   white-space: nowrap;
   text-transform: lowercase
@@ -303,34 +294,31 @@ header {
   font-size: 10.5px;
   letter-spacing: .02em;
   padding: 2px 8px;
-  border-radius: 20px;
-  border: 1px solid var(--stone-2);
+  border-radius: 4px;
+  border: 0;
   color: var(--mute);
-  white-space: nowrap
+  white-space: nowrap;
+  background: var(--paper-2)
 }
 
 .gtag.g-class {
   color: var(--ai);
-  border-color: rgba(43, 72, 101, .35);
   background: rgba(43, 72, 101, .06);
   font-weight: 500
 }
 
 .gtag.g-vt {
   color: var(--ai);
-  border-color: rgba(43, 72, 101, .35);
   background: rgba(43, 72, 101, .06)
 }
 
 .gtag.g-vi {
   color: var(--olive);
-  border-color: rgba(122, 106, 58, .35);
   background: rgba(122, 106, 58, .07)
 }
 
 .gtag.g-kana {
   color: var(--shu);
-  border-color: rgba(194, 65, 44, .35);
   background: var(--shu-soft)
 }
 
@@ -340,9 +328,8 @@ header {
 }
 
 .ex {
-  border-top: 1px dashed var(--stone-2);
   margin-top: 12px;
-  padding-top: 10px
+  padding-top: 0
 }
 
 .ex-jp {
@@ -361,8 +348,7 @@ header {
 
 .ex-jp b {
   font-weight: 700;
-  color: var(--shu);
-  border-bottom: 1.5px solid var(--shu-soft)
+  color: var(--shu)
 }
 
 .ex-en {
@@ -372,9 +358,8 @@ header {
 }
 
 .rel {
-  border-top: 1px dashed var(--stone-2);
   margin-top: 12px;
-  padding-top: 11px;
+  padding-top: 0;
   display: flex;
   flex-direction: column;
   gap: 7px
@@ -402,8 +387,8 @@ header {
   font-size: 14px;
   color: var(--ai);
   background: var(--paper-2);
-  border: 1px solid var(--stone-2);
-  border-radius: 7px;
+  border: 0;
+  border-radius: 4px;
   padding: 3px 9px;
   cursor: pointer;
   transition: all .13s;
@@ -411,9 +396,8 @@ header {
 }
 
 .relchip:hover {
-  border-color: var(--shu);
   color: var(--shu);
-  background: #fff
+  background: var(--stone)
 }
 
 .relchip .rmk {
@@ -471,9 +455,9 @@ mark {
 .try {
   font-family: var(--gothic);
   font-size: 14px;
-  border: 1px solid var(--stone-2);
-  background: #fff;
-  border-radius: 8px;
+  border: 0;
+  background: var(--paper-2);
+  border-radius: 4px;
   padding: 8px 13px;
   cursor: pointer;
   color: var(--sumi);
@@ -481,8 +465,8 @@ mark {
 }
 
 .try:hover {
-  border-color: var(--shu);
-  color: var(--shu)
+  color: var(--shu);
+  background: var(--stone)
 }
 
 .try .lbl {
@@ -496,11 +480,10 @@ mark {
 }
 
 .spotlight {
-  border: 1px solid var(--stone);
-  border-left: 3px solid var(--shu);
-  border-radius: 10px;
-  background: #fff;
-  padding: 16px 18px
+  border: 0;
+  background: none;
+  padding: 18px 0;
+  border-top: 1px solid var(--stone)
 }
 
 .spotlight .tag {
