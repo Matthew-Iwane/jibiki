@@ -1,9 +1,8 @@
 (function () {
   "use strict";
   const RAW = window.JIBIKI;
-  const DATA = RAW.cards, KIDX = RAW.kidx, N = DATA.length;
+  const DATA = RAW.cards, KIDX = RAW.kidx;
   const fmt = n => n.toLocaleString("en-US");
-  document.getElementById("seal").textContent = fmt(N);
 
   const GRAM = {
     "ru-verb": { t: "る-verb", c: "g-class" }, "u-verb": { t: "う-verb", c: "g-class" },
@@ -64,7 +63,7 @@
   }
   const $q = document.getElementById("q"), $res = document.getElementById("results"),
     $meta = document.getElementById("meta"), $clear = document.getElementById("clear");
-  let activePos = "", sel = -1; const CAP = 150;
+  let sel = -1; const CAP = 150;
   function norm(s) { return k2h(s.trim().toLowerCase()); }
   function score(c, q) {
     const w = c.w, r = k2h(c.r), m = c.m.toLowerCase(), ro = c.ro; let best = 0;
@@ -95,16 +94,11 @@
   }
   function render() {
     const raw = $q.value, q = norm(raw); $clear.style.display = raw ? "block" : "none";
-    try { sessionStorage.setItem("jibiki-state", JSON.stringify({ q: raw, pos: activePos })); } catch (e) { }
-    let list;
-    if (!q) { list = activePos ? DATA.filter(c => c.p === activePos) : null; }
-    else {
-      list = DATA; if (activePos) list = list.filter(c => c.p === activePos);
-      const sc = []; for (const c of list) { const s = score(c, q); if (s > 0) sc.push([s, c]); }
-      sc.sort((a, b) => b[0] - a[0] || a[1].ci - b[1].ci); list = sc.map(x => x[1]);
-    }
-    if (!q && !activePos) { renderWelcome(); return; }
-    if (!q && activePos) { paintMeta(list.length, "in " + activePos.toLowerCase()); paintCards(list.slice(0, CAP), ""); return; }
+    try { sessionStorage.setItem("jibiki-state", JSON.stringify({ q: raw })); } catch (e) { }
+    if (!q) { renderWelcome(); return; }
+    const sc = []; for (const c of DATA) { const s = score(c, q); if (s > 0) sc.push([s, c]); }
+    sc.sort((a, b) => b[0] - a[0] || a[1].ci - b[1].ci);
+    const list = sc.map(x => x[1]);
     if (list.length === 0) { renderNoResult(raw); return; }
     paintMeta(list.length, "for “" + raw.trim() + "”"); paintCards(list.slice(0, CAP), q);
   }
@@ -128,29 +122,14 @@
       + '</article>';
   }
   function paintCards(arr, q) { sel = -1; $res.innerHTML = arr.map(c => cardHTML(c, q)).join(""); }
-  function renderWelcome() {
-    $meta.hidden = true; sel = -1;
-    const c = DATA[Math.floor(Math.random() * N)];
-    const tries = [["meaning", "gather"], ["pair", "開ける"], ["antonym", "大きい"], ["kanji", "約束"], ["homophone", "あつい"]];
-    $res.innerHTML = '<div class="empty">'
-      + '<div class="try-row">' + tries.map(t => '<button class="try" data-q="' + esc(t[1]) + '"><span class="lbl">' + t[0] + '</span>' + esc(t[1]) + '</button>').join("") + '</div>'
-      + '<div class="spotlight"><div class="tag">a card at random</div>'
-      + '<div class="entry-top"><span class="reading">' + esc(c.r) + '</span><span class="romaji">' + esc(c.ro) + '</span>'
-      + (c.ci && c.ci < 900000 ? '<span class="rank">core&nbsp;#' + c.ci + '</span>' : '')
-      + '<span class="pos">' + esc(c.p) + '</span></div>'
-      + '<div class="word">' + esc(c.w) + '</div><div class="meaning">' + esc(c.m) + '</div>' + gramHTML(c.g)
-      + '<div class="ex"><div class="ex-jp">' + c.j + '</div><div class="ex-en">' + esc(c.e) + '</div></div>' + relHTML(c) + '</div>'
-      + '<div class="legend"><b>自他</b> transitivity partner · <b>対義</b> antonym · <b>同音</b> same reading · '
-      + '<b>漢字</b> shares a kanji — every link is another card in this deck</div></div>';
-  }
+  function renderWelcome() { $meta.hidden = true; sel = -1; $res.innerHTML = ""; }
   function renderNoResult(raw) {
     $meta.hidden = true; sel = -1;
     $res.innerHTML = '<div class="noresult"><div class="big">〇</div>No entry matches “' + esc(raw.trim())
       + '”.<br>Try fewer characters, or switch between kana, rōmaji, and English.</div>';
   }
   function focusId(id) {
-    const c = DATA[id]; activePos = "";
-    for (const ch of document.querySelectorAll("#filters .chip")) ch.setAttribute("aria-pressed", ch.dataset.pos === "" ? "true" : "false");
+    const c = DATA[id];
     const kana = [...c.w].every(x => x < "\u4e00" || x > "\u9fff");
     $q.value = kana ? c.r : c.w; render();
     requestAnimationFrame(() => {
@@ -175,14 +154,8 @@
   let t = null;
   $q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 70); });
   $clear.addEventListener("click", () => { $q.value = ""; $q.focus(); render(); });
-  document.getElementById("filters").addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return; activePos = b.dataset.pos;
-    for (const c of document.querySelectorAll("#filters .chip")) c.setAttribute("aria-pressed", c === b ? "true" : "false");
-    render();
-  });
   $res.addEventListener("click", e => {
-    const rc = e.target.closest(".relchip"); if (rc) { focusId(+rc.dataset.id); return; }
-    const tb = e.target.closest(".try"); if (tb) { $q.value = tb.dataset.q; render(); $q.focus(); }
+    const rc = e.target.closest(".relchip"); if (rc) focusId(+rc.dataset.id);
   });
   document.addEventListener("keydown", e => {
     if (e.key === "/" && document.activeElement !== $q) { e.preventDefault(); $q.focus(); $q.select(); }
@@ -193,10 +166,7 @@
   });
   try {
     const saved = JSON.parse(sessionStorage.getItem("jibiki-state"));
-    if (saved) {
-      $q.value = saved.q; activePos = saved.pos;
-      for (const ch of document.querySelectorAll("#filters .chip")) ch.setAttribute("aria-pressed", ch.dataset.pos === activePos ? "true" : "false");
-    }
+    if (saved) $q.value = saved.q;
   } catch (e) { }
   render();
 })();

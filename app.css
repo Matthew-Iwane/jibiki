@@ -66,14 +66,12 @@ body {
 @media (max-width: 600px) {
 
   /* one swipeable row of chips, so the sticky header stays short */
-  .filters,
   .chips {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none
   }
 
-  .filters::-webkit-scrollbar,
   .chips::-webkit-scrollbar {
     display: none
   }

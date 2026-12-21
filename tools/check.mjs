@@ -39,12 +39,6 @@ for (const [k, ids] of Object.entries(kidx)) {
     else if (!cards[id].w.includes(k)) fail(`jibiki: kidx['${k}'] lists ${cards[id].w}, which does not contain ${k}`);
   }
 }
-const chips = [...read("index.html").matchAll(/data-pos="([^"]*)"/g)].map(m => m[1]).filter(Boolean);
-const orphanPos = [...new Set(cards.map(c => c.p))].filter(p => !chips.includes(p));
-if (orphanPos.length) {
-  const n = cards.filter(c => orphanPos.includes(c.p)).length;
-  warn(`jibiki: ${n} entries have a part of speech with no filter chip (${orphanPos.join(", ")}) — reachable only under "all"`);
-}
 console.log(`jibiki: ${cards.length} cards, ${Object.keys(kidx).length} kanji indexed`);
 
 /* ---- bunpou ---- */

@@ -61,31 +61,14 @@ header {
   letter-spacing: .02em
 }
 
-.brand .en {
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: .28em;
-  text-transform: uppercase;
-  color: var(--mute);
-  margin-left: 8px
-}
-
-.count-seal {
+#furi {
   margin-left: auto;
-  align-self: center;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--shu);
-  padding: 0;
-  letter-spacing: .04em;
-  white-space: nowrap
+  align-self: center
 }
 
 .search-box {
   position: relative;
-  margin-bottom: 11px
+  margin-bottom: 13px
 }
 
 .search-box svg {
@@ -144,14 +127,6 @@ header {
   color: var(--sumi)
 }
 
-.filters {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  padding-bottom: 13px;
-  flex-wrap: wrap
-}
-
 .chip {
   font-family: var(--mono);
   font-size: 11.5px;
@@ -173,25 +148,6 @@ header {
 .chip[aria-pressed="true"] {
   background: var(--sumi);
   color: var(--paper)
-}
-
-.kbd-hint {
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--mute);
-  display: flex;
-  align-items: center;
-  gap: 5px
-}
-
-.kbd-hint kbd {
-  border: 0;
-  border-radius: 4px;
-  padding: 1px 6px;
-  background: var(--paper-2);
-  font-family: var(--mono);
-  font-size: 10.5px
 }
 
 .meta {
@@ -348,10 +304,6 @@ body:not(.furi) .ex-jp {
   line-height: 1.75
 }
 
-#furi {
-  align-self: center
-}
-
 .ex-jp ruby rt {
   font-size: .55em;
   color: var(--ai);
@@ -438,61 +390,6 @@ mark {
   text-underline-offset: 2px
 }
 
-.empty {
-  padding: 34px 4px 60px;
-  color: var(--mute)
-}
-
-.try-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 30px
-}
-
-.try {
-  font-family: var(--gothic);
-  font-size: 14px;
-  border: 0;
-  background: var(--paper-2);
-  border-radius: 4px;
-  padding: 8px 13px;
-  cursor: pointer;
-  color: var(--sumi);
-  transition: all .14s
-}
-
-.try:hover {
-  color: var(--shu);
-  background: var(--stone)
-}
-
-.try .lbl {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--mute);
-  display: block;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  margin-bottom: 2px
-}
-
-.spotlight {
-  border: 0;
-  background: none;
-  padding: 18px 0;
-  border-top: 1px solid var(--stone)
-}
-
-.spotlight .tag {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--shu);
-  margin-bottom: 8px
-}
-
 .noresult {
   padding: 40px 4px;
   text-align: center;
@@ -506,26 +403,9 @@ mark {
   margin-bottom: 8px
 }
 
-.legend {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--mute);
-  line-height: 1.9;
-  margin-top: 6px
-}
-
-.legend b {
-  color: var(--ai);
-  font-weight: 500
-}
-
 @media (max-width:540px) {
   .word {
     font-size: 30px
-  }
-
-  .kbd-hint {
-    display: none
   }
 
   .head-row {

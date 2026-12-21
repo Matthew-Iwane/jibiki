@@ -40,7 +40,7 @@ All 5,999 Core 2k/6k entries live in [jibiki-data.js](jibiki-data.js) as `window
 
 Each entry carries the word, reading, rōmaji, meaning, part of speech, its Core frequency rank, grammar tags (verb class, transitivity, usually-kana), and one example sentence with furigana and an English translation.
 
-**Search** matches across kanji, kana, rōmaji, English meaning, and the example sentence text. Katakana is folded to hiragana, so typing either script finds the same word. Results are scored — exact match, then prefix, then word-boundary, then substring — and capped at 150 per query. Part-of-speech chips filter the results.
+**Search** matches across kanji, kana, rōmaji, English meaning, and the example sentence text. Katakana is folded to hiragana, so typing either script finds the same word. Results are scored — exact match, then prefix, then word-boundary, then substring — and capped at 150 per query. Each entry is labelled with its part of speech.
 
 **Related words** are the point of the thing. Every entry shows its links to *other cards in the same deck*, never to words you haven't studied:
 
