@@ -284,6 +284,28 @@ header {
   opacity: .85
 }
 
+.note {
+  font-size: 13.5px;
+  color: var(--shu);
+  margin-top: 6px
+}
+
+.section {
+  margin: 0;
+  padding: 18px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--shu)
+}
+
+.section span {
+  color: var(--mute);
+  margin-left: 4px
+}
+
 .ex {
   margin-top: 12px;
   padding-top: 0
@@ -320,6 +342,48 @@ body:not(.furi) .ex-jp {
   font-size: 15.5px;
   color: var(--mute);
   margin-top: 3px
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px
+}
+
+/* a plain text link, not a filled button */
+.actions .more {
+  background: none;
+  padding: 6px 0;
+  font: 14px var(--gothic);
+  color: var(--sumi);
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+.extra .ex {
+  margin-top: 10px
+}
+
+.credit {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--mute);
+  margin-top: 8px
+}
+
+.credit a {
+  color: inherit
+}
+
+.ex-en b {
+  font-weight: 700;
+  color: var(--shu)
+}
+
+.ex-en mark {
+  background: none;
+  color: inherit;
+  font-weight: inherit
 }
 
 .rel {

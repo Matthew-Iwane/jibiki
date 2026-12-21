@@ -49,6 +49,7 @@ Each entry carries the word, reading, rōmaji, meaning, part of speech, its Core
 | 自他 | transitivity partner (開く / 開ける) |
 | 対義 | antonym |
 | 同音 | same reading, different word |
+| 意味 | similar or related meaning, from the groups in [related.js](related.js) |
 | 漢字 | other entries sharing a kanji |
 
 Clicking any related word jumps to it, so you can walk the deck by association rather than by list order.
@@ -56,6 +57,13 @@ Clicking any related word jumps to it, so you can walk the deck by association r
 **Keyboard:** `/` or `⌘K` focuses search, `↑`/`↓` move through results, `esc` clears.
 
 Grammar tags and the related-word links were derived from JMdict; the example sentences and frequency ordering come from the Core deck.
+
+### Related words, tags, examples
+
+- **Related search** — [related.js](related.js) holds hand-written idea groups (English terms and Japanese words). Add a line or a term when a search misses something.
+- **Tags** — [tags.js](tags.js) lists onomatopoeia, casual, polite and formal words, plus short usage warnings. Searching a tag name lists its words. These are AI judgement, not dictionary labels.
+- **More examples** — `examples.js` is built from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR) by [tools/build-examples.mjs](tools/build-examples.mjs), which explains how to rebuild it.
+- **Red English word** — [english.js](english.js) finds the meaning in a translation; [english-words.js](english-words.js) lists by hand the cases where the wording differs.
 
 ## 文法引 bunpouhiki — grammar references
 

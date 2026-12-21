@@ -20,6 +20,19 @@
       return m ? '<span class="gtag ' + m.c + '">' + m.t + '</span>' : '';
     }).join("") + '</div>';
   }
+  const TAGS = window.TAGS, USE = {
+    onomatopoeia: { t: "onomatopoeia" },
+    casual: { t: "casual · friends, classmates, kids" },
+    polite: { t: "polite · teacher, senpai, manager" },
+    formal: { t: "formal · meetings, news, writing" }
+  };
+  for (const k in USE) USE[k].words = new Set(TAGS[k].trim().split(/\s+/));
+  function useHTML(c) {
+    const tags = Object.keys(USE).filter(k => USE[k].words.has(c.w))
+      .map(k => '<span class="gtag g-' + k + '">' + USE[k].t + '</span>').join("");
+    const note = TAGS.notes[c.w];
+    return (tags ? '<div class="gram">' + tags + '</div>' : "") + (note ? '<div class="note">' + esc(note) + '</div>' : "");
+  }
   function relChip(id, mk) {
     const d = DATA[id];
     const m = mk ? ('<span class="rmk ' + mk + '">' + (mk === "t" ? "他" : "自") + '</span>') : "";
@@ -47,7 +60,11 @@
     }
     if (c.an && c.an.length) rows += '<div class="relrow"><span class="rellabel">対義</span>' + c.an.map(id => relChip(id)).join("") + '</div>';
     if (c.ho && c.ho.length) rows += '<div class="relrow"><span class="rellabel">同音</span>' + c.ho.map(id => relChip(id)).join("") + '</div>';
-    for (const f of kanjiFamily(c))
+    const family = kanjiFamily(c);
+    const listed = new Set([].concat(c.pr || [], c.an || [], c.ho || [], ...family.map(f => f.ids)).map(id => DATA[id].w));
+    const alike = window.Relate.of(c, DATA).filter(id => !listed.has(DATA[id].w) && listed.add(DATA[id].w)).slice(0, 8);
+    if (alike.length) rows += '<div class="relrow"><span class="rellabel">意味</span>' + alike.map(id => relChip(id)).join("") + '</div>';
+    for (const f of family)
       rows += '<div class="relrow"><span class="rellabel">漢字 ' + esc(f.k) + '</span>' + f.ids.map(id => relChip(id)).join("") + '</div>';
     return rows ? '<div class="rel">' + rows + '</div>' : "";
   }
@@ -96,17 +113,37 @@
     const raw = $q.value, q = norm(raw); $clear.style.display = raw ? "block" : "none";
     try { sessionStorage.setItem("jibiki-state", JSON.stringify({ q: raw })); } catch (e) { }
     if (!q) { renderWelcome(); return; }
+    const tag = /^onomat/.test(q) ? "onomatopoeia" : USE[q] ? q : "";
+    if (tag) {
+      const list = DATA.filter(c => USE[tag].words.has(c.w)).sort((a, b) => a.ci - b.ci);
+      paintMeta(list.length, "tagged " + tag); paintCards(list, q);
+      return;
+    }
     const sc = []; for (const c of DATA) { const s = score(c, q); if (s > 0) sc.push([s, c]); }
     sc.sort((a, b) => b[0] - a[0] || a[1].ci - b[1].ci);
-    const list = sc.map(x => x[1]);
-    if (list.length === 0) { renderNoResult(raw); return; }
-    paintMeta(list.length, "for “" + raw.trim() + "”"); paintCards(list.slice(0, CAP), q);
+    const matches = sc.filter(x => x[0] > 20).map(x => x[1]);
+    const ids = new Set(window.Relate.find([q], DATA));
+    for (const c of matches) if (c.w === q || k2h(c.r) === q) window.Relate.of(c, DATA).forEach(id => ids.add(id));
+    const shown = new Set(matches.map(c => c.id));
+    const related = [...ids].filter(id => !shown.has(id)).map(id => DATA[id]);
+    const inExample = sc.filter(x => x[0] <= 20 && !ids.has(x[1].id)).map(x => x[1]);
+    if (!matches.length && !related.length && !inExample.length) { renderNoResult(raw); return; }
+    let room = CAP;
+    const sections = [["Matches", matches], ["Related", related], ["In example sentences", inExample]].map(([name, list]) => {
+      const part = list.slice(0, room); room -= part.length;
+      return part.length ? '<h2 class="section">' + name + ' <span>' + list.length + '</span></h2>' + part.map(c => cardHTML(c, q)).join("") : "";
+    });
+    $meta.hidden = true; sel = -1; $res.innerHTML = sections.join("");
+  }
+  // the card's word in red; anything else that matched the search stays marked
+  function english(sentence, c, q) {
+    const re = sentence === c.e ? window.English.forCard(c) : window.English.find(sentence, c.m);
+    if (!re) return hl(sentence, q);
+    return sentence.split(re).map((part, i) => i % 2 ? "<b>" + esc(part) + "</b>" : hl(part, q)).join("");
   }
   function paintMeta(total, suffix) {
     $meta.hidden = false;
-    const cap = total > CAP ? ("showing <b>" + CAP + "</b> of <b>" + fmt(total) + "</b> — refine to narrow")
-      : ("<b>" + fmt(total) + "</b> " + (total === 1 ? "entry" : "entries"));
-    $meta.innerHTML = cap + " " + suffix;
+    $meta.innerHTML = "<b>" + fmt(total) + "</b> " + (total === 1 ? "entry" : "entries") + " " + suffix;
   }
   function cardHTML(c, q) {
     return '<article class="entry" data-cid="' + c.id + '">'
@@ -116,10 +153,38 @@
       + '<span class="pos">' + esc(c.p) + '</span></div>'
       + '<div class="word">' + hl(c.w, q) + '</div>'
       + '<div class="meaning">' + hl(c.m, q) + '</div>'
-      + gramHTML(c.g)
-      + '<div class="ex"><div class="ex-jp">' + c.j + '</div><div class="ex-en">' + hl(c.e, q) + '</div></div>'
+      + gramHTML(c.g) + useHTML(c)
+      + '<div class="ex"><div class="ex-jp">' + c.j + '</div><div class="ex-en">' + english(c.e, c, q) + '</div></div>'
+      + '<div class="actions"><button class="chip more" data-id="' + c.id + '">more examples</button></div>'
       + relHTML(c)
       + '</article>';
+  }
+  let examples = null;
+  function loadExamples() {
+    examples = examples || new Promise((done, fail) => {
+      const s = document.createElement("script");
+      s.src = "examples.js";
+      s.onload = () => done(window.EXAMPLES);
+      s.onerror = () => { examples = null; s.remove(); fail(); };
+      document.head.appendChild(s);
+    });
+    return examples;
+  }
+  function toggleExamples(button) {
+    const actions = button.parentNode, open = actions.previousElementSibling;
+    if (open.classList.contains("extra")) { open.remove(); button.textContent = "more examples"; return; }
+    loadExamples().then(E => {
+      if (actions.previousElementSibling.classList.contains("extra")) return;
+      const list = (E.cards[button.dataset.id] || []).map(([i, form]) => {
+        const [ja, en] = E.sentences[i];
+        return '<div class="ex"><div class="ex-jp">' + ja.split(form).map(esc).join("<b>" + esc(form) + "</b>")
+          + '</div><div class="ex-en">' + english(en, DATA[button.dataset.id], "") + '</div></div>';
+      }).join("");
+      actions.insertAdjacentHTML("beforebegin", '<div class="extra">'
+        + (list ? list + '<div class="credit">Sentences from <a href="https://tatoeba.org">Tatoeba</a> · CC BY 2.0 FR</div>'
+          : '<div class="credit">No extra sentences for this word.</div>') + '</div>');
+      button.textContent = "hide examples";
+    }, () => { button.textContent = "couldn’t load, tap to retry"; });
   }
   function paintCards(arr, q) { sel = -1; $res.innerHTML = arr.map(c => cardHTML(c, q)).join(""); }
   function renderWelcome() { $meta.hidden = true; sel = -1; $res.innerHTML = ""; }
@@ -155,7 +220,8 @@
   $q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 70); });
   $clear.addEventListener("click", () => { $q.value = ""; $q.focus(); render(); });
   $res.addEventListener("click", e => {
-    const rc = e.target.closest(".relchip"); if (rc) focusId(+rc.dataset.id);
+    const rc = e.target.closest(".relchip"); if (rc) { focusId(+rc.dataset.id); return; }
+    const more = e.target.closest(".more"); if (more) toggleExamples(more);
   });
   document.addEventListener("keydown", e => {
     if (e.key === "/" && document.activeElement !== $q) { e.preventDefault(); $q.focus(); $q.select(); }
