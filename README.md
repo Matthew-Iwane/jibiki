@@ -23,7 +23,16 @@ python3 -m http.server 8000
 | [bunpou/bunpouhiki-N1.html](bunpou/bunpouhiki-N1.html) | N1 grammar reference — 170 patterns |
 | [bunpou/bunpouhiki-drill.html](bunpou/bunpouhiki-drill.html) | 穴埋め — 831 cloze drill items across N3/N2/N1 |
 
-The pages are independent — nothing links between them, and each one can be moved or hosted on its own. The only thing they load from the network is a Google Fonts stylesheet in `index.html`; block it and the page still works with system fonts.
+The reference pages and jibiki are linked by the app's tab bar; the drill stands on its own. The only thing they load from the network is a Google Fonts stylesheet in `index.html`; block it and the page still works with system fonts.
+
+## Phone app
+
+The site is an installable web app (PWA) at <https://matthew-iwane.github.io/jibiki/>, served by GitHub Pages from `main`. It has two tabs, 辞引 and 文法 (N3/N2/N1); the drill is not linked from it.
+
+- **iPhone:** open the address in Safari → Share → Add to Home Screen.
+- **Android:** open it in Chrome → ⋮ → Add to Home screen / Install app.
+
+[sw.js](sw.js) caches everything for offline use, so a pushed change appears the second time the app is opened. Add any new file the app needs to its `SHELL` list. [app.js](app.js) and [app.css](app.css) hold the tab bar, level switch and phone layout.
 
 ## jibiki — vocabulary index
 

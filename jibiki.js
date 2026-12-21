@@ -97,6 +97,7 @@
   }
   function render() {
     const raw = $q.value, q = norm(raw); $clear.style.display = raw ? "block" : "none";
+    try { sessionStorage.setItem("jibiki-state", JSON.stringify({ q: raw, pos: activePos })); } catch (e) { }
     let list;
     if (!q) { list = activePos ? DATA.filter(c => c.p === activePos) : null; }
     else {
@@ -187,5 +188,12 @@
     else if (e.key === "ArrowDown") { e.preventDefault(); moveSel(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); moveSel(-1); }
   });
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("jibiki-state"));
+    if (saved) {
+      $q.value = saved.q; activePos = saved.pos;
+      for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", ch.dataset.pos === activePos ? "true" : "false");
+    }
+  } catch (e) { }
   render();
 })();

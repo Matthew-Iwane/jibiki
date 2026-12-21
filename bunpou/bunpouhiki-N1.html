@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>文法引 N1 — JLPT Grammar Lookup</title>
 <style>
 :root{
@@ -174,6 +174,14 @@ body.hide-en .gloss:hover,body.hide-en .ex .en:hover{visibility:visible}
   @keyframes fade{from{opacity:0}to{opacity:1}}
 }
 </style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="icon" href="../icons/icon-192.png">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="辞引">
+<link rel="stylesheet" href="../app.css">
 </head>
 <body>
 <div class="wrap">
@@ -183,6 +191,9 @@ body.hide-en .gloss:hover,body.hide-en .ex .en:hover{visibility:visible}
       <h1>文法引</h1>
       <p class="sub">JLPT N1 grammar &amp; reading · offline reference</p>
     </div>
+    <nav class="levels" aria-label="JLPT level">
+      <a href="bunpouhiki-N3.html">N3</a><a href="bunpouhiki-N2.html">N2</a><a href="bunpouhiki-N1.html">N1</a>
+    </nav>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -256,11 +267,13 @@ document.getElementById('mark').innerHTML=LEVEL.split('').map(c=>`<div class="sq
 let activeCat=null,onlyStars=false,onlyDisputed=false;
 const chipbar=document.getElementById('chips');
 function drawChips(){
+  const x=chipbar.scrollLeft;
   chipbar.innerHTML=
     `<button class="chip" data-act="star" aria-pressed="${onlyStars}">★ starred (${starred.size})</button>`+
     `<button class="chip" data-act="en" aria-pressed="${document.body.classList.contains('hide-en')}">hide English</button>`+
     `<button class="chip" data-act="dis" aria-pressed="${onlyDisputed}">⇅ level-contested (${G.filter(g=>g.d).length})</button>`+
     CATS.map(c=>`<button class="chip jp" data-cat="${c}" aria-pressed="${activeCat===c}">${c}</button>`).join('');
+  chipbar.scrollLeft=x;
 }
 chipbar.addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
@@ -339,5 +352,6 @@ tg.onclick=()=>tab('g');tr.onclick=()=>tab('r');
 
 drawChips();render();
 </script>
+<script src="../app.js"></script>
 </body>
 </html>

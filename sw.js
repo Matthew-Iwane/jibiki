@@ -1,0 +1,43 @@
+/*
+ * Offline cache. Everything is saved on first visit; afterwards pages load from
+ * the cache at once and refresh in the background, so a pushed change shows up
+ * the second time the app is opened.
+ */
+const CACHE = "jibiki-v1";
+const SHELL = [
+  "./", "index.html", "jibiki.css", "jibiki.js", "jibiki-data.js",
+  "app.css", "app.js", "manifest.webmanifest",
+  "bunpou/bunpouhiki-N3.html", "bunpou/bunpouhiki-N2.html", "bunpou/bunpouhiki-N1.html",
+  "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"
+];
+const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE)
+    .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("jibiki-") && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", e => {
+  const req = e.request, url = new URL(req.url);
+  const own = url.origin === location.origin;
+  if (req.method !== "GET" || !(own || FONT_HOSTS.includes(url.hostname))) return;
+
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(req, { ignoreSearch: own });
+    const fresh = fetch(own ? new Request(req.url, { cache: "no-cache" }) : req).then(async res => {
+      if (res.ok || res.type === "opaque") await cache.put(req, res.clone());
+      return res;
+    });
+    if (!hit) return fresh;
+    e.waitUntil(fresh.catch(() => { }));
+    return hit;
+  })());
+});
