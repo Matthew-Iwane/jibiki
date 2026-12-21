@@ -75,6 +75,8 @@ Three single-file pages, one per level, identical in structure and distinguished
 
 [furigana.js](furigana.js) holds the readings for the grammar example sentences, keyed by the sentence, so an edited sentence needs its entry updated or it shows without furigana. One furigana switch covers both tabs. The **red words** button on the jibiki tab turns the highlighting of the headword in example sentences on and off.
 
+[usage.js](usage.js) holds the **使う場面** line under each pattern (where it is used and with whom), keyed by the pattern. It was written by an AI, so treat it as a guide.
+
 Some patterns carry a small **level-contested** tag — commonly listed at one level but appearing on another in practice. The jibiki home screen shows a random N2 pattern from `bunpou-n2.js`, which the build script copies out of the N2 page.
 
 ## 穴埋め — the drill

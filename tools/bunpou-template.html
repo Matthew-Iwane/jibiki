@@ -157,6 +157,7 @@ li.entry.open{background:var(--fill);padding-left:16px;padding-right:12px;margin
 </div>
 
 <script src="../furigana.js"></script>
+<script src="../usage.js"></script>
 <script>
 __DATA__
 const LEVEL = "__LEVEL__";
@@ -199,6 +200,7 @@ function card(g){
       </div>
     </div>
     <div class="detail">
+      ${USAGE[g.p] ? `<div class="field"><span class="lbl">使う場面</span><div>${esc(USAGE[g.p])}</div></div>` : ""}
       <div class="field"><span class="lbl">接続</span><div class="form">${esc(g.f)}</div></div>
       ${g.n?`<div class="field"><span class="lbl">ニュアンス</span><div class="note">${esc(g.n)}</div></div>`:''}
       ${ex?`<div class="field"><span class="lbl">例文</span>${ex}</div>`:''}

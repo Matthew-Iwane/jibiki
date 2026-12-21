@@ -198,6 +198,7 @@
     const field = (label, body) => body ? '<div class="g-field"><span class="g-label">' + label + '</span>' + body + '</div>' : "";
     $res.innerHTML = '<article class="grammar"><div class="g-kind">random N2 grammar pattern</div>'
       + '<h2 class="g-pattern">' + esc(g.p) + '</h2><div class="g-meaning">' + esc(g.m) + '</div>'
+      + field("使う場面", window.USAGE[g.p] ? '<div>' + esc(window.USAGE[g.p]) + '</div>' : "")
       + field("接続", '<div class="g-conn">' + esc(g.f) + '</div>')
       + field("例文", (g.x || []).map(x => '<div class="ex"><div class="ex-jp">' + window.ruby(x[0]) + '</div><div class="ex-en">' + esc(x[1]) + '</div></div>').join(""))
       + field("ニュアンス", g.n ? '<div>' + esc(g.n) + '</div>' : "")
