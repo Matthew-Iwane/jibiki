@@ -3,7 +3,7 @@
  * come from the network, so the page and its scripts always match; the saved
  * copies are used when the network is unavailable.
  */
-const CACHE = "jibiki-v8";
+const CACHE = "jibiki-v9";
 const SHELL = [
   "./", "index.html", "jibiki.css", "jibiki.js", "jibiki-data.js",
   "app.css", "app.js", "manifest.webmanifest",
