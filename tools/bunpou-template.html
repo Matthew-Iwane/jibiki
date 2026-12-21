@@ -70,6 +70,7 @@ header.mast{
 .furi{appearance:none;border:0;border-radius:4px;background:var(--fill);color:var(--ink2);font:12px var(--sans);padding:8px 10px;cursor:pointer}
 .furi[aria-pressed="true"]{background:var(--accent);color:#fff}
 .ex .jp rt{font-size:.55em;font-weight:400;color:var(--accent)}
+.anki{display:inline-block;margin-top:14px;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 body:not(.furi) .ex .jp rt{display:none}
 
 /* ---------- list ---------- */
@@ -158,6 +159,7 @@ li.entry.open{background:var(--fill);padding-left:16px;padding-right:12px;margin
 
 <script src="../furigana.js"></script>
 <script src="../usage.js"></script>
+<script src="../anki.js"></script>
 <script>
 __DATA__
 const LEVEL = "__LEVEL__";
@@ -206,6 +208,7 @@ function card(g){
       ${ex?`<div class="field"><span class="lbl">例文</span>${ex}</div>`:''}
       ${g.w?`<div class="field"><span class="lbl">注意</span><div class="warn">${esc(g.w)}</div></div>`:''}
       ${g.d?`<div class="field"><span class="lbl">出題レベル</span><div class="note" style="color:var(--ink2);font-size:13px">Included here, but another widely-used list assigns this to <b>${esc(g.d)}</b>. Since no official list exists, treat contested points as worth knowing either way.</div></div>`:''}
+      <a class="anki">add to Anki</a>
     </div>
   </li>`;
 }
@@ -217,8 +220,9 @@ function render(){
   emptyEl.hidden=out.length>0;
 }
 listEl.addEventListener('click',e=>{
-  const li=e.target.closest('.entry');if(!li)return;
+  const li=e.target.closest('.entry');if(!li||e.target.closest('.anki'))return;
   li.classList.toggle('open');
+  li.querySelector('.anki').href=Anki.grammar(G[li.dataset.i],LEVEL);
 });
 document.getElementById('q').addEventListener('input',render);
 document.addEventListener('keydown',e=>{

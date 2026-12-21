@@ -155,7 +155,8 @@
       + '<div class="meaning">' + hl(c.m, q) + '</div>'
       + gramHTML(c.g) + useHTML(c)
       + '<div class="ex"><div class="ex-jp">' + c.j + '</div><div class="ex-en">' + english(c.e, c, q) + '</div></div>'
-      + '<div class="actions"><button class="chip more" data-id="' + c.id + '">more examples</button></div>'
+      + '<div class="actions"><button class="chip more" data-id="' + c.id + '">more examples</button>'
+      + '<a class="chip anki" href="' + window.Anki.word(c, +window.JLPT[c.id]) + '">add to Anki</a></div>'
       + relHTML(c)
       + '</article>';
   }
@@ -203,7 +204,8 @@
       + field("例文", (g.x || []).map(x => '<div class="ex"><div class="ex-jp">' + window.ruby(x[0]) + '</div><div class="ex-en">' + esc(x[1]) + '</div></div>').join(""))
       + field("ニュアンス", g.n ? '<div>' + esc(g.n) + '</div>' : "")
       + field("注意", g.w ? '<div>' + esc(g.w) + '</div>' : "")
-      + '<div class="actions"><button class="chip more next">another random grammar pattern</button></div></article>';
+      + '<div class="actions"><button class="chip more next">another random grammar pattern</button>'
+      + '<a class="chip anki" href="' + window.Anki.grammar(g, "N2") + '">add to Anki</a></div></article>';
   }
   function renderNoResult(raw) {
     $meta.hidden = true; sel = -1;

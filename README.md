@@ -77,6 +77,8 @@ Three single-file pages, one per level, identical in structure and distinguished
 
 [usage.js](usage.js) holds the **使う場面** line under each pattern (where it is used and with whom), keyed by the pattern. It was written by an AI, so treat it as a guide.
 
+Every word and grammar entry has an **add to Anki** link ([anki.js](anki.js)). On an iPhone with AnkiMobile it adds a Basic note to a deck called `jibiki`; progress and syncing are then Anki’s job.
+
 Some patterns carry a small **level-contested** tag — commonly listed at one level but appearing on another in practice. The jibiki home screen shows a random N2 pattern from `bunpou-n2.js`, which the build script copies out of the N2 page.
 
 ## 穴埋め — the drill

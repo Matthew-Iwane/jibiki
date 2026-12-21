@@ -351,12 +351,14 @@ body:not(.furi) .ex-jp {
 
 .actions {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 2px 22px;
   margin-top: 10px
 }
 
 /* a plain text link, not a filled button */
-.actions .more {
+.actions .more,
+.actions .anki {
   background: none;
   padding: 6px 0;
   font: 14px var(--gothic);
