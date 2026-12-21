@@ -67,6 +67,11 @@ header.mast{
 .searchbox .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:14px;pointer-events:none}
 .searchbox .kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:var(--ink3);border:0;border-radius:3px;padding:1px 5px}
 .count{font-family:var(--mono);font-size:12px;color:var(--ink3);white-space:nowrap}
+.furi{appearance:none;border:0;border-radius:4px;background:var(--fill);color:var(--ink2);font:12px var(--sans);padding:8px 10px;cursor:pointer}
+.furi[aria-pressed="true"]{background:var(--accent);color:#fff}
+.ex .jp rt{font-size:.55em;font-weight:400;color:var(--accent)}
+body:not(.furi) .ex .jp rt{display:none}
+
 /* ---------- list ---------- */
 ol.list{list-style:none;margin:0;padding:0}
 li.entry{border-bottom:1px solid var(--rule)}
@@ -137,10 +142,11 @@ li.entry.open{background:var(--fill);padding-left:16px;padding-right:12px;margin
       <div class="searchrow">
         <div class="searchbox">
           <span class="ic">◍</span>
-          <input id="q" type="search" placeholder="Search 仮名, kanji, romaji, or English meaning" autocomplete="off" spellcheck="false">
+          <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
           <span class="kbd">/</span>
         </div>
         <span class="count" id="count"></span>
+        <button class="furi" id="furi" aria-pressed="false">furigana</button>
       </div>
     </div>
     <ol class="list" id="list"></ol>
@@ -150,6 +156,7 @@ li.entry.open{background:var(--fill);padding-left:16px;padding-right:12px;margin
   <p class="foot">Built from a reconstructed high-frequency inventory — the JLPT has published no official grammar list since 2010, so treat coverage as "what keeps appearing," not "guaranteed complete." All explanations and example sentences are original.</p>
 </div>
 
+<script src="../furigana.js"></script>
 <script>
 __DATA__
 const LEVEL = "__LEVEL__";
@@ -179,7 +186,7 @@ const G=DATA.grammar.map((g,i)=>{
 const listEl=document.getElementById('list'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function card(g){
-  const ex=(g.x||[]).map(x=>`<div class="ex"><div class="jp">${esc(x[0])}</div><div class="en">${esc(x[1])}</div></div>`).join('');
+  const ex=(g.x||[]).map(x=>`<div class="ex"><div class="jp">${ruby(x[0])}</div><div class="en">${esc(x[1])}</div></div>`).join('');
   return `<li class="entry" data-i="${g.i}">
     <div class="row">
       <div>

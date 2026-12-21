@@ -199,10 +199,10 @@
     $res.innerHTML = '<article class="grammar"><div class="g-kind">N2 文法</div>'
       + '<h2 class="g-pattern">' + esc(g.p) + '</h2><div class="g-meaning">' + esc(g.m) + '</div>'
       + field("接続", '<div class="g-form">' + esc(g.f) + '</div>')
-      + field("例文", (g.x || []).map(x => '<div class="ex"><div class="ex-jp">' + esc(x[0]) + '</div><div class="ex-en">' + esc(x[1]) + '</div></div>').join(""))
+      + field("例文", (g.x || []).map(x => '<div class="ex"><div class="ex-jp">' + window.ruby(x[0]) + '</div><div class="ex-en">' + esc(x[1]) + '</div></div>').join(""))
       + field("ニュアンス", g.n ? '<div>' + esc(g.n) + '</div>' : "")
       + field("注意", g.w ? '<div>' + esc(g.w) + '</div>' : "")
-      + '<div class="actions"><button class="chip more next">another one</button></div></article>';
+      + '<div class="actions"><button class="chip more next">get another random kanji</button></div></article>';
   }
   function renderNoResult(raw) {
     $meta.hidden = true; sel = -1;

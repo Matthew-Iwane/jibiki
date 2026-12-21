@@ -24,6 +24,14 @@
   }
 
   if (level) {
+    const furi = document.getElementById("furi");
+    const show = on => { document.body.classList.toggle("furi", on); furi.setAttribute("aria-pressed", on); };
+    try { show(!!localStorage.getItem("jibiki-furigana")); } catch (e) { }
+    furi.addEventListener("click", () => {
+      show(!document.body.classList.contains("furi"));
+      try { localStorage.setItem("jibiki-furigana", document.body.classList.contains("furi") ? "1" : ""); } catch (e) { }
+    });
+
     const up = document.createElement("button");
     up.className = "to-top";
     up.textContent = "↑ top";

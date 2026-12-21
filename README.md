@@ -72,6 +72,8 @@ Three single-file pages, one per level, identical in structure and distinguished
 - **文法** — the grammar patterns. Every entry gives the pattern, its meaning, the connection rules (what attaches to what), a usage note explaining what the pattern is actually *doing*, two example sentences with translations, and — the useful part — a **contrast note** naming the pattern it gets confused with and how they differ (わけだ vs はずだ, において vs によって, and so on). Entries are grouped by function: 条件, 逆接, 推量, 評価, 限定, and so on.
 
 
+[furigana.js](furigana.js) holds the readings for the grammar example sentences, keyed by the sentence, so an edited sentence needs its entry updated or it shows without furigana. One furigana switch covers both tabs.
+
 Some patterns carry a small **level-contested** tag — commonly listed at one level but appearing on another in practice. The jibiki home screen shows a random N2 pattern from `bunpou-n2.js`, which the build script copies out of the N2 page.
 
 ## 穴埋め — the drill
