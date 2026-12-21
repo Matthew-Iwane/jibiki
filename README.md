@@ -67,12 +67,12 @@ Grammar tags and the related-word links were derived from JMdict; the example se
 
 ## 文法引 bunpouhiki — grammar references
 
-Three single-file pages, one per level, identical in structure and distinguished by an accent color. Each has two tabs:
+Three single-file pages, one per level, identical in structure and distinguished by an accent color. Each shows:
 
 - **文法** — the grammar patterns. Every entry gives the pattern, its meaning, the connection rules (what attaches to what), a usage note explaining what the pattern is actually *doing*, two example sentences with translations, and — the useful part — a **contrast note** naming the pattern it gets confused with and how they differ (わけだ vs はずだ, において vs によって, and so on). Entries are grouped by function: 条件, 逆接, 推量, 評価, 限定, and so on.
-- **読解** — reading-section strategy for that level: section times, scoring thresholds (including the sectional minimums that fail you outright), question formats, discourse markers that give away the answer, and hedges that decide true/false options.
 
-Some patterns are tagged **level-contested** — commonly listed at one level but appearing on another in practice. A filter chip shows just those. You can also star entries and hide the English to self-test. Stars persist in `localStorage` under `bunpouhiki-*` keys.
+
+Some patterns carry a small **level-contested** tag — commonly listed at one level but appearing on another in practice. The jibiki home screen shows a random N2 pattern from `bunpou-n2.js`, which the build script copies out of the N2 page.
 
 ## 穴埋め — the drill
 

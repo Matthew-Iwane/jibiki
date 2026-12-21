@@ -49,18 +49,6 @@ header.mast{
 .mast .sub{font-size:12px;color:var(--ink3);letter-spacing:.04em;margin:0}
 .mast .titleblock{flex:1;min-width:200px}
 
-/* ---------- tabs ---------- */
-nav.tabs{display:flex;gap:0;margin:0;border-bottom:1px solid var(--rule)}
-nav.tabs button{
-  appearance:none;background:none;border:none;
-  padding:13px 18px;cursor:pointer;
-  font-family:var(--mincho);font-size:15px;letter-spacing:.14em;
-  color:var(--ink3);border-bottom:2px solid transparent;margin-bottom:-1px;
-}
-nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-nav.tabs button:hover{color:var(--ink)}
-nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-
 /* ---------- controls ---------- */
 .controls{position:sticky;top:0;z-index:20;background:var(--paper);padding:16px 0 10px;border-bottom:1px solid var(--rule)}
 .searchrow{display:flex;gap:10px;align-items:center}
@@ -79,24 +67,6 @@ nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4p
 .searchbox .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:14px;pointer-events:none}
 .searchbox .kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:var(--ink3);border:0;border-radius:3px;padding:1px 5px}
 .count{font-family:var(--mono);font-size:12px;color:var(--ink3);white-space:nowrap}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{
-  appearance:none;
-  cursor:pointer;
-  border: 0;
-  background: var(--fill);
-  color:var(--ink2);
-  border-radius: 4px;
-  padding: 6px 11px;
-  font-size:12px;
-  font-family:var(--sans);
-  letter-spacing:.02em
-}
-.chip:hover{background:var(--rule)}
-.chip[aria-pressed="true"]{background:var(--accent);color:#fff}
-.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.chip.jp{font-family:var(--mincho);font-size:13px}
-
 /* ---------- list ---------- */
 ol.list{list-style:none;margin:0;padding:0}
 li.entry{border-bottom:1px solid var(--rule)}
@@ -110,10 +80,6 @@ li.entry{border-bottom:1px solid var(--rule)}
 .meta{display:flex;gap:8px;align-items:center}
 .dis{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--star);border:0;border-radius:2px;padding:0;white-space:nowrap;opacity:.85}
 .cat{font-family:var(--mincho);font-size:11px;color:var(--ink3);letter-spacing:.1em;white-space:nowrap}
-.star{appearance:none;background:none;border:none;cursor:pointer;font-size:15px;line-height:1;color:var(--rule);padding:2px 4px}
-.star[aria-pressed="true"]{color:var(--star)}
-.star:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
 /* ---------- detail ---------- */
 .detail{padding:6px 0 22px;display:none}
 li.entry.open .detail{display:block}
@@ -129,19 +95,7 @@ li.entry.open{background:var(--fill);padding-left:16px;padding-right:12px;margin
 .ex{margin:0 0 11px}
 .ex .jp{font-family:var(--mincho);font-size:19px;line-height:1.75}
 .ex .en{font-size:15px;color:var(--ink2);margin-top:1px}
-body.hide-en .gloss,body.hide-en .ex .en{visibility:hidden}
-body.hide-en .gloss:hover,body.hide-en .ex .en:hover{visibility:visible}
 
-/* ---------- reading tab ---------- */
-.reading h2{font-family:var(--mincho);font-size:19px;font-weight:400;letter-spacing:.08em;color:var(--accent);margin:34px 0 4px}
-.reading h3{font-size:14px;font-weight:600;margin:22px 0 5px}
-.reading p{max-width:68ch;margin:0 0 11px}
-.reading ul{max-width:68ch;padding-left:19px;margin:0 0 13px}
-.reading li{margin-bottom:5px}
-.reading table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:13.5px}
-.reading th,.reading td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
-.reading th{background:var(--card);font-weight:600;font-size:12px;letter-spacing:.04em}
-.reading td.j{font-family:var(--mincho);font-size:16px;white-space:nowrap}
 .empty{padding:60px 0;text-align:center;color:var(--ink3)}
 .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink3);max-width:70ch}
 @media (max-width:600px){
@@ -171,19 +125,14 @@ body.hide-en .gloss:hover,body.hide-en .ex .en:hover{visibility:visible}
     <div class="mark">__LEVEL__</div>
     <div class="titleblock">
       <h1>文法引</h1>
-      <p class="sub">JLPT __LEVEL__ grammar &amp; reading · offline reference</p>
+      <p class="sub">JLPT __LEVEL__ grammar · offline reference</p>
     </div>
     <nav class="levels" aria-label="JLPT level">
       <a href="bunpouhiki-N3.html">N3</a><a href="bunpouhiki-N2.html">N2</a><a href="bunpouhiki-N1.html">N1</a>
     </nav>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button role="tab" id="tab-g" aria-selected="true" aria-controls="pane-g">文法</button>
-    <button role="tab" id="tab-r" aria-selected="false" aria-controls="pane-r">読解</button>
-  </nav>
-
-  <section id="pane-g" role="tabpanel" aria-labelledby="tab-g">
+  <section>
     <div class="controls">
       <div class="searchrow">
         <div class="searchbox">
@@ -193,13 +142,10 @@ body.hide-en .gloss:hover,body.hide-en .ex .en:hover{visibility:visible}
         </div>
         <span class="count" id="count"></span>
       </div>
-      <div class="chips" id="chips"></div>
     </div>
     <ol class="list" id="list"></ol>
     <div class="empty" id="empty" hidden>No match. Try romaji (e.g. <b>wake</b>) or an English gloss (e.g. <b>concession</b>).</div>
   </section>
-
-  <section id="pane-r" role="tabpanel" aria-labelledby="tab-r" class="reading" hidden></section>
 
   <p class="foot">Built from a reconstructed high-frequency inventory — the JLPT has published no official grammar list since 2010, so treat coverage as "what keeps appearing," not "guaranteed complete." All explanations and example sentences are original.</p>
 </div>
@@ -224,45 +170,11 @@ function romaji(s){
   return o;
 }
 
-/* ---- storage: works when downloaded, degrades quietly when sandboxed ---- */
-const store=(()=>{
-  const mem={};
-  try{const k='__t';localStorage.setItem(k,'1');localStorage.removeItem(k);
-    return{get:k=>localStorage.getItem(k),set:(k,v)=>localStorage.setItem(k,v)};
-  }catch(e){return{get:k=>mem[k]??null,set:(k,v)=>{mem[k]=v}}}
-})();
-const SKEY='bunpouhiki-'+LEVEL+'-starred';
-let starred=new Set(JSON.parse(store.get(SKEY)||'[]'));
-const saveStars=()=>store.set(SKEY,JSON.stringify([...starred]));
-
 /* ---- index ---- */
 const G=DATA.grammar.map((g,i)=>{
   const kana=g.k||g.p;
   return{...g,i,_s:[g.p,kana,romaji(kana),g.m,g.n||'',g.w||'',(g.x||[]).map(x=>x[1]).join(' '),g.c,g.d||''].join(' ').toLowerCase()};
 });
-const CATS=[...new Set(G.map(g=>g.c))];
-
-/* ---- chips ---- */
-let activeCat=null,onlyStars=false,onlyDisputed=false;
-const chipbar=document.getElementById('chips');
-function drawChips(){
-  const x=chipbar.scrollLeft;
-  chipbar.innerHTML=
-    `<button class="chip" data-act="star" aria-pressed="${onlyStars}">★ starred (${starred.size})</button>`+
-    `<button class="chip" data-act="en" aria-pressed="${document.body.classList.contains('hide-en')}">hide English</button>`+
-    `<button class="chip" data-act="dis" aria-pressed="${onlyDisputed}">⇅ level-contested (${G.filter(g=>g.d).length})</button>`+
-    CATS.map(c=>`<button class="chip jp" data-cat="${c}" aria-pressed="${activeCat===c}">${c}</button>`).join('');
-  chipbar.scrollLeft=x;
-}
-chipbar.addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;
-  if(b.dataset.act==='star'){onlyStars=!onlyStars}
-  else if(b.dataset.act==='dis'){onlyDisputed=!onlyDisputed}
-  else if(b.dataset.act==='en'){document.body.classList.toggle('hide-en')}
-  else{activeCat=activeCat===b.dataset.cat?null:b.dataset.cat}
-  drawChips();render();
-});
-
 /* ---- render ---- */
 const listEl=document.getElementById('list'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -277,7 +189,6 @@ function card(g){
       <div class="meta">
         ${g.d?`<span class="dis" title="Another major list places this at ${esc(g.d)}">${esc(g.d)}</span>`:''}
         <span class="cat">${esc(g.c)}</span>
-        <button class="star" aria-pressed="${starred.has(g.p)}" aria-label="Star">★</button>
       </div>
     </div>
     <div class="detail">
@@ -291,24 +202,13 @@ function card(g){
 }
 function render(){
   const q=document.getElementById('q').value.trim().toLowerCase();
-  let out=G;
-  if(activeCat)out=out.filter(g=>g.c===activeCat);
-  if(onlyStars)out=out.filter(g=>starred.has(g.p));
-  if(onlyDisputed)out=out.filter(g=>g.d);
-  if(q)out=out.filter(g=>g._s.includes(q));
+  const out=q?G.filter(g=>g._s.includes(q)):G;
   listEl.innerHTML=out.map(card).join('');
   countEl.textContent=out.length+' / '+G.length;
   emptyEl.hidden=out.length>0;
 }
 listEl.addEventListener('click',e=>{
   const li=e.target.closest('.entry');if(!li)return;
-  const g=G[+li.dataset.i];
-  if(e.target.closest('.star')){
-    starred.has(g.p)?starred.delete(g.p):starred.add(g.p);
-    saveStars();drawChips();
-    if(onlyStars){render()}else{e.target.closest('.star').setAttribute('aria-pressed',starred.has(g.p))}
-    return;
-  }
   li.classList.toggle('open');
 });
 document.getElementById('q').addEventListener('input',render);
@@ -317,17 +217,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.activeElement.id==='q'){document.getElementById('q').value='';render()}
 });
 
-/* ---- reading tab ---- */
-document.getElementById('pane-r').innerHTML=DATA.reading;
-const tg=document.getElementById('tab-g'),tr=document.getElementById('tab-r');
-function tab(which){
-  const g=which==='g';
-  tg.setAttribute('aria-selected',g);tr.setAttribute('aria-selected',!g);
-  document.getElementById('pane-g').hidden=!g;document.getElementById('pane-r').hidden=g;
-}
-tg.onclick=()=>tab('g');tr.onclick=()=>tab('r');
-
-drawChips();render();
+render();
 </script>
 <script src="../app.js"></script>
 </body>

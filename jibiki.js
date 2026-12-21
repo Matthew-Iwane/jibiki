@@ -187,7 +187,23 @@
     }, () => { button.textContent = "couldn’t load, tap to retry"; });
   }
   function paintCards(arr, q) { sel = -1; $res.innerHTML = arr.map(c => cardHTML(c, q)).join(""); }
-  function renderWelcome() { $meta.hidden = true; sel = -1; $res.innerHTML = ""; }
+  let shownPattern = -1;
+  function renderWelcome() {
+    $meta.hidden = true; sel = -1;
+    const list = window.N2;
+    let i = Math.floor(Math.random() * list.length);
+    if (i === shownPattern) i = (i + 1) % list.length; // "another" should always change
+    shownPattern = i;
+    const g = list[i];
+    const field = (label, body) => body ? '<div class="g-field"><span class="g-label">' + label + '</span>' + body + '</div>' : "";
+    $res.innerHTML = '<article class="grammar"><div class="g-kind">N2 文法</div>'
+      + '<h2 class="g-pattern">' + esc(g.p) + '</h2><div class="g-meaning">' + esc(g.m) + '</div>'
+      + field("接続", '<div class="g-form">' + esc(g.f) + '</div>')
+      + field("例文", (g.x || []).map(x => '<div class="ex"><div class="ex-jp">' + esc(x[0]) + '</div><div class="ex-en">' + esc(x[1]) + '</div></div>').join(""))
+      + field("ニュアンス", g.n ? '<div>' + esc(g.n) + '</div>' : "")
+      + field("注意", g.w ? '<div>' + esc(g.w) + '</div>' : "")
+      + '<div class="actions"><button class="chip more next">another one</button></div></article>';
+  }
   function renderNoResult(raw) {
     $meta.hidden = true; sel = -1;
     $res.innerHTML = '<div class="noresult"><div class="big">〇</div>No entry matches “' + esc(raw.trim())
@@ -220,6 +236,7 @@
   $q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 70); });
   $clear.addEventListener("click", () => { $q.value = ""; $q.focus(); render(); });
   $res.addEventListener("click", e => {
+    if (e.target.closest(".next")) { renderWelcome(); window.scrollTo(0, 0); return; }
     const rc = e.target.closest(".relchip"); if (rc) { focusId(+rc.dataset.id); return; }
     const more = e.target.closest(".more"); if (more) toggleExamples(more);
   });

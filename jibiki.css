@@ -454,6 +454,49 @@ mark {
   text-underline-offset: 2px
 }
 
+.grammar {
+  padding-top: 20px
+}
+
+.g-kind,
+.g-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--shu)
+}
+
+.g-pattern {
+  margin: 8px 0 2px;
+  font: 700 28px/1.35 var(--mincho)
+}
+
+.g-meaning {
+  font-weight: 500
+}
+
+.g-field {
+  margin-top: 18px;
+  font-size: 14.5px
+}
+
+.g-label {
+  margin-bottom: 4px
+}
+
+.g-field .ex {
+  margin-top: 8px
+}
+
+.g-form {
+  background: var(--paper-2);
+  border-radius: 4px;
+  padding: 9px 12px;
+  font: 12.5px/1.9 var(--mono);
+  white-space: pre-wrap
+}
+
 .noresult {
   padding: 40px 4px;
   text-align: center;

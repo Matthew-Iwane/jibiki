@@ -25,13 +25,27 @@ const template = readFileSync(join(root, "tools/bunpou-template.html"), "utf8");
 const levels = JSON.parse(readFileSync(join(root, "tools/levels.json"), "utf8"));
 
 let stale = 0;
+
+// The jibiki home screen shows a random N2 pattern, so it needs that data as a script.
+function emit(file, out, name) {
+  let current = "";
+  try { current = readFileSync(file, "utf8"); } catch { /* not written yet */ }
+  if (out === current) return console.log(`  ok    ${name}`);
+  stale++;
+  if (check) return console.error(`  STALE ${name} — run: node tools/build-bunpou.mjs`);
+  writeFileSync(file, out);
+  console.log(`  wrote ${name}`);
+}
 for (const [level, style] of Object.entries(levels)) {
   const file = join(root, `bunpou/bunpouhiki-${level}.html`);
   const current = readFileSync(file, "utf8");
 
   const data = current.split("\n").find(l => l.startsWith("const DATA"));
   if (!data) throw new Error(`${level}: no 'const DATA' line to carry over`);
-  JSON.parse(data.slice(data.indexOf("=") + 1).trim().replace(/;$/, ""));
+  const parsed = JSON.parse(data.slice(data.indexOf("=") + 1).trim().replace(/;$/, ""));
+  if (level === "N2") {
+    emit(join(root, "bunpou-n2.js"), "/* Built from bunpou/bunpouhiki-N2.html by tools/build-bunpou.mjs. */\nwindow.N2=" + JSON.stringify(parsed.grammar) + ";\n", "bunpou-n2.js");
+  }
 
   const out = template
     .replaceAll("__LEVEL__", level)
