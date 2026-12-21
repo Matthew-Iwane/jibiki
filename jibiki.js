@@ -4,8 +4,6 @@
   const DATA = RAW.cards, KIDX = RAW.kidx, N = DATA.length;
   const fmt = n => n.toLocaleString("en-US");
   document.getElementById("seal").textContent = fmt(N);
-  document.getElementById("foot").textContent =
-    fmt(N) + " entries · Core 2k/6k · grammar + related words via JMdict · in-deck links only · offline";
 
   const GRAM = {
     "ru-verb": { t: "る-verb", c: "g-class" }, "u-verb": { t: "う-verb", c: "g-class" },
@@ -134,10 +132,7 @@
     $meta.hidden = true; sel = -1;
     const c = DATA[Math.floor(Math.random() * N)];
     const tries = [["meaning", "gather"], ["pair", "開ける"], ["antonym", "大きい"], ["kanji", "約束"], ["homophone", "あつい"]];
-    $res.innerHTML = '<div class="empty"><h2>Find a word, then follow its connections.</h2>'
-      + '<p>Search by English, kanji, kana, rōmaji, or a word from the example. Each entry shows its grammar and '
-      + 'its related cards from this deck: transitivity partner (自他), antonym (対義), same-sound words (同音), and '
-      + 'others sharing a kanji. Tap any related word to jump to it.</p>'
+    $res.innerHTML = '<div class="empty">'
       + '<div class="try-row">' + tries.map(t => '<button class="try" data-q="' + esc(t[1]) + '"><span class="lbl">' + t[0] + '</span>' + esc(t[1]) + '</button>').join("") + '</div>'
       + '<div class="spotlight"><div class="tag">a card at random</div>'
       + '<div class="entry-top"><span class="reading">' + esc(c.r) + '</span><span class="romaji">' + esc(c.ro) + '</span>'
@@ -155,7 +150,7 @@
   }
   function focusId(id) {
     const c = DATA[id]; activePos = "";
-    for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", ch.dataset.pos === "" ? "true" : "false");
+    for (const ch of document.querySelectorAll("#filters .chip")) ch.setAttribute("aria-pressed", ch.dataset.pos === "" ? "true" : "false");
     const kana = [...c.w].every(x => x < "\u4e00" || x > "\u9fff");
     $q.value = kana ? c.r : c.w; render();
     requestAnimationFrame(() => {
@@ -169,12 +164,20 @@
     sel = (sel + d + cards.length) % cards.length;
     cards[sel].classList.add("sel"); cards[sel].scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
+  const $furi = document.getElementById("furi");
+  function setFuri(on) {
+    document.body.classList.toggle("furi", on);
+    $furi.setAttribute("aria-pressed", on);
+    try { localStorage.setItem("jibiki-furigana", on ? "1" : ""); } catch (e) { }
+  }
+  try { setFuri(!!localStorage.getItem("jibiki-furigana")); } catch (e) { }
+  $furi.addEventListener("click", () => setFuri(!document.body.classList.contains("furi")));
   let t = null;
   $q.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 70); });
   $clear.addEventListener("click", () => { $q.value = ""; $q.focus(); render(); });
   document.getElementById("filters").addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return; activePos = b.dataset.pos;
-    for (const c of document.querySelectorAll(".chip")) c.setAttribute("aria-pressed", c === b ? "true" : "false");
+    for (const c of document.querySelectorAll("#filters .chip")) c.setAttribute("aria-pressed", c === b ? "true" : "false");
     render();
   });
   $res.addEventListener("click", e => {
@@ -192,7 +195,7 @@
     const saved = JSON.parse(sessionStorage.getItem("jibiki-state"));
     if (saved) {
       $q.value = saved.q; activePos = saved.pos;
-      for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", ch.dataset.pos === activePos ? "true" : "false");
+      for (const ch of document.querySelectorAll("#filters .chip")) ch.setAttribute("aria-pressed", ch.dataset.pos === activePos ? "true" : "false");
     }
   } catch (e) { }
   render();

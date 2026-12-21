@@ -73,6 +73,7 @@ header {
 
 .count-seal {
   margin-left: auto;
+  align-self: center;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
@@ -334,9 +335,21 @@ header {
 
 .ex-jp {
   font-family: var(--gothic);
-  font-size: 16px;
+  font-size: 19px;
   line-height: 2.1;
   color: var(--sumi)
+}
+
+body:not(.furi) .ex-jp rt {
+  display: none
+}
+
+body:not(.furi) .ex-jp {
+  line-height: 1.75
+}
+
+#furi {
+  align-self: center
 }
 
 .ex-jp ruby rt {
@@ -352,7 +365,7 @@ header {
 }
 
 .ex-en {
-  font-size: 13.5px;
+  font-size: 15.5px;
   color: var(--mute);
   margin-top: 3px
 }
@@ -430,21 +443,6 @@ mark {
   color: var(--mute)
 }
 
-.empty h2 {
-  font-family: var(--mincho);
-  font-weight: 500;
-  color: var(--sumi);
-  font-size: 19px;
-  margin: 0 0 6px
-}
-
-.empty p {
-  font-size: 14.5px;
-  line-height: 1.7;
-  margin: 0 0 20px;
-  max-width: 56ch
-}
-
 .try-row {
   display: flex;
   gap: 8px;
@@ -519,15 +517,6 @@ mark {
 .legend b {
   color: var(--ai);
   font-weight: 500
-}
-
-footer {
-  border-top: 1px solid var(--stone);
-  padding: 18px 0 30px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--mute);
-  letter-spacing: .02em
 }
 
 @media (max-width:540px) {
